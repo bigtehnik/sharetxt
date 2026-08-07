@@ -14,7 +14,6 @@ curl -o /opt/copytxt/requirements.txt "https://raw.githubusercontent.com/bigtehn
 
 # 4. Активируем окружение и устанавливаем зависимости
 source /opt/copytxt/venv/bin/activate
-pip install --upgrade pip
 pip install -r /opt/copytxt/requirements.txt
 
 # 5. Запускаем сервер
