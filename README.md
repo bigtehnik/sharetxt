@@ -12,12 +12,19 @@ python3 -m venv /opt/copytxt/venv
 curl -o /opt/copytxt/main.py "https://raw.githubusercontent.com/bigtehnik/sharetxt/refs/heads/main/main.py"
 curl -o /opt/copytxt/requirements.txt "https://raw.githubusercontent.com/bigtehnik/sharetxt/refs/heads/main/requirements.txt"
 
-# 4. Активируем окружение и устанавливаем зависимости
-source /opt/copytxt/venv/bin/activate
-pip install -r /opt/copytxt/requirements.txt
+# 4. Переходим в папку проекта (это критически важно для запуска uvicorn)
+cd /opt/copytxt
 
-# 5. Запускаем сервер
+# 5. Активируем виртуальное окружение
+source venv/bin/activate
+
+# 6. Обновляем pip внутри venv и ставим зависимости
+pip install --upgrade pip
+pip install -r requirements.txt
+
+# 7. Запускаем сервер (!!! Заменит на свой IP/Port)
 uvicorn main:app --reload --host 192.168.55.55 --port 8000
+
 
 ```
 
