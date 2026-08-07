@@ -1,5 +1,26 @@
 <img width="1004" height="805" alt="image" src="https://github.com/user-attachments/assets/68f24d1e-26a3-466a-ba5f-89ec8eb38939" />
 
+```
+# 1. Создаем папку и ставим права
+sudo mkdir -p /opt/copytxt
+sudo chmod 755 /opt/copytxt
+
+# 2. Создаем виртуальное окружение
+python3 -m venv /opt/copytxt/venv
+
+# 3. Скачиваем файлы (main.py и requirements.txt)
+curl -o /opt/copytxt/main.py "https://raw.githubusercontent.com/bigtehnik/sharetxt/refs/heads/main/main.py"
+curl -o /opt/copytxt/requirements.txt "https://raw.githubusercontent.com/bigtehnik/sharetxt/refs/heads/main/requirements.txt"
+
+# 4. Активируем окружение и устанавливаем зависимости
+source /opt/copytxt/venv/bin/activate
+pip install --upgrade pip
+pip install -r /opt/copytxt/requirements.txt
+
+# 5. Запускаем сервер
+uvicorn main:app --reload --host 192.168.55.55 --port 8000
+
+```
 
 ```
 fastapi
